@@ -15,6 +15,8 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue?style=flat&logo=windows)](https://github.com)
 [![License](https://img.shields.io/badge/License-Free-green?style=flat)](LICENSE)
 
+![Dashboard while the auto director is running](docs/images/dashboard.png)
+
 </div>
 
 ---
@@ -56,7 +58,7 @@ cs2-better-autodirector.exe
 
 While it runs, the dashboard shows the state, the player on camera (🎥 in the scoreboard), statistics, the top encounters and a live log:
 
-![Dashboard while the auto director is running](docs/images/dashboard.png)
+See the picture at the top of this page.
 
 Click **⏹ STOP** to take over the camera yourself, **▶ Start** to hand it back.
 

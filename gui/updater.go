@@ -15,8 +15,8 @@ import (
 )
 
 const (
-	releasesAPI    = "https://api.github.com/repos/zGLados/cs2-better-autodirector/releases/latest"
-	downloadPrefix = "https://github.com/zGLados/cs2-better-autodirector/releases/download/"
+	releasesAPI    = "https://api.github.com/repos/TacAM-DEV/cs2-better-autodirector/releases/latest"
+	downloadPrefix = "https://github.com/TacAM-DEV/cs2-better-autodirector/releases/download/"
 )
 
 // UpdateInfo is the result of the update check for the frontend

@@ -163,6 +163,6 @@ See [LICENSE](../LICENSE) for details.
 
 ## 🔗 Links
 
-- [GitHub Repository](https://github.com/zGLados/cs2-better-autodirector)
-- [Latest Release](https://github.com/zGLados/cs2-better-autodirector/releases/latest)
-- [Issue Tracker](https://github.com/zGLados/cs2-better-autodirector/issues)
+- [GitHub Repository](https://github.com/TacAM-DEV/cs2-better-autodirector)
+- [Latest Release](https://github.com/TacAM-DEV/cs2-better-autodirector/releases/latest)
+- [Issue Tracker](https://github.com/TacAM-DEV/cs2-better-autodirector/issues)

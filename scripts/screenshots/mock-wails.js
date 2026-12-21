@@ -74,7 +74,7 @@
         GetVersion: () => ok(version),
         CheckForUpdate: () => ok(updateAvailable
             ? { CurrentVersion: version, LatestVersion: '0.4.1', Available: true, CanInstall: true, Checked: true,
-                ReleaseURL: 'https://github.com/zGLados/cs2-better-autodirector/releases/latest' }
+                ReleaseURL: 'https://github.com/TacAM-DEV/cs2-better-autodirector/releases/latest' }
             : { CurrentVersion: version, LatestVersion: version, Available: false, Checked: true }),
         InstallUpdate: () => ok(),
     } } };

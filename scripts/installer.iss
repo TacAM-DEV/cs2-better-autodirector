@@ -38,7 +38,7 @@ Name: "{group}\CS2 Better Auto Director (Debug Mode)"; Filename: "{app}\cs2-bett
 Name: "{autoprograms}\CS2 Better Auto Director"; Filename: "{app}\cs2-better-autodirector.exe"; WorkingDir: "{app}"
 Name: "{autodesktop}\CS2 Better Auto Director"; Filename: "{app}\cs2-better-autodirector.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 Name: "{group}\Config Folder"; Filename: "{app}\config"
-Name: "{group}\GitHub Repository"; Filename: "https://github.com/zGLados/cs2-better-autodirector"
+Name: "{group}\GitHub Repository"; Filename: "https://github.com/TacAM-DEV/cs2-better-autodirector"
 Name: "{group}\Uninstall CS2 Better Auto Director"; Filename: "{uninstallexe}"
 
 [Tasks]
@@ -46,7 +46,7 @@ Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "A
 Name: "copygsiconfig"; Description: "Copy the CS2 configs (Game State Integration + spectator bindings) to the CS2 cfg folder"; GroupDescription: "CS2 Integration:"
 
 [Run]
-Filename: "https://github.com/zGLados/cs2-better-autodirector"; Description: "Open GitHub Repository"; Flags: postinstall shellexec skipifsilent unchecked
+Filename: "https://github.com/TacAM-DEV/cs2-better-autodirector"; Description: "Open GitHub Repository"; Flags: postinstall shellexec skipifsilent unchecked
 Filename: "{app}\cs2-better-autodirector.exe"; Description: "Launch CS2 Better Auto Director"; Flags: postinstall nowait skipifsilent; Check: not IsAdminInstallMode
 ; One-click update from the app (/SILENT /autoupdate=1): start the new version again
 Filename: "{app}\cs2-better-autodirector.exe"; Flags: nowait; Check: IsAutoUpdate

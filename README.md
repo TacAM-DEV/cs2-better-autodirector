@@ -26,7 +26,7 @@
 ### 1. Installation
 
 **Windows Installer (recommended):**
-1. [Download CS2BetterAutoDirector-Setup.exe](https://github.com/zGLados/cs2-better-autodirector/releases/latest)
+1. [Download CS2BetterAutoDirector-Setup.exe](https://github.com/TacAM-DEV/cs2-better-autodirector/releases/latest)
 2. Run and follow instructions (copies configs automatically)
 
 **Or Portable:**
@@ -195,7 +195,7 @@ See [docs/BUILD.md](docs/BUILD.md) for detailed project structure and build inst
 
 ### Method 1: Windows Installer (Recommended)
 
-**[Download from GitHub Releases](https://github.com/zGLados/cs2-better-autodirector/releases/latest)**
+**[Download from GitHub Releases](https://github.com/TacAM-DEV/cs2-better-autodirector/releases/latest)**
 
 Run `CS2BetterAutoDirector-Setup.exe` for:
 - ✅ One-click installation with CS2 auto-detection
@@ -207,13 +207,13 @@ See [docs/BUILD.md](docs/BUILD.md) for silent installation, command-line options
 
 ### Method 2: Portable EXE (Windows)
 
-**[Download from GitHub Releases](https://github.com/zGLados/cs2-better-autodirector/releases/latest)**
+**[Download from GitHub Releases](https://github.com/TacAM-DEV/cs2-better-autodirector/releases/latest)**
 
 Download `cs2-better-autodirector.exe` and run directly (no installation needed). Perfect for USB sticks or systems where you can't install software.
 
 ### Method 3: Linux Package
 
-**[Download from GitHub Releases](https://github.com/zGLados/cs2-better-autodirector/releases/latest)**
+**[Download from GitHub Releases](https://github.com/TacAM-DEV/cs2-better-autodirector/releases/latest)**
 
 Download `CS2BetterAutoDirector-Linux-x64.tar.gz` and extract:
 

@@ -13,7 +13,7 @@
 
 [![Go Version](https://img.shields.io/badge/Go-1.24+-00ADD8?style=flat&logo=go)](https://go.dev)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-blue?style=flat&logo=windows)](https://github.com)
-[![License](https://img.shields.io/badge/License-Free-green?style=flat)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat)](LICENSE)
 
 ![Dashboard while the auto director is running](docs/images/dashboard.png)
 
@@ -656,9 +656,11 @@ For detailed documentation, feature guides, and troubleshooting:
 
 ---
 
-## �📄 License
+## 📄 License
 
-Free to use for personal and commercial purposes.
+[MIT](LICENSE)
+
+Some parts (bug fixes, the `gui/director` package, the kill prediction and `tools/replay`) are based on the fork [better-cs2-better-autodirector](https://github.com/joaomoreir4/better-cs2-better-autodirector) by [joaomoreir4](https://github.com/joaomoreir4), published there as "Free to use for personal and commercial purposes". The bundled font has its own license: [OFL](gui/frontend/src/assets/fonts/OFL.txt).
 
 ---
 

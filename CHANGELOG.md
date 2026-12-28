@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Changes
+- The project now has a license file: [MIT](LICENSE).
 - The repository moved to the GitHub organization [TacAM-DEV](https://github.com/TacAM-DEV/cs2-better-autodirector); update check, one-click update, installer links and docs use the new address.
 - **Note for 0.4.1:** its one-click update only accepts downloads from the old address, so it cannot install the next version by itself. 0.4.1 still shows the notice; download the installer once from the releases page, later updates work with one click again.
 

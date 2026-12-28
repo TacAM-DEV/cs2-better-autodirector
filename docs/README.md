@@ -153,7 +153,7 @@ cs2-better-autodirector/
 
 ## 📄 License & Credits
 
-See [LICENSE](../LICENSE) for details.
+MIT, see [LICENSE](../LICENSE) for details.
 
 **Built with:**
 - [Wails](https://wails.io/) - Go + Web GUI framework

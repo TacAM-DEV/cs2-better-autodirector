@@ -167,6 +167,25 @@ func isAimingAt(from, to PlayerInfo) bool {
 	return ok && c >= aimOnTargetCos
 }
 
+// bombActionPlayer returns the living player who is planting or defusing right
+// now ("" = nobody). GSI names them in "bomb" while the action runs.
+func bombActionPlayer(gameState map[string]interface{}, players []PlayerInfo, roundPhase string) string {
+	bomb, ok := gameState["bomb"].(map[string]interface{})
+	if !ok || roundPhase != "live" {
+		return ""
+	}
+	if state := GetStringValue(bomb, "state"); state != "planting" && state != "defusing" {
+		return ""
+	}
+	id := GetStringValue(bomb, "player")
+	for _, p := range players {
+		if p.SteamID == id {
+			return id
+		}
+	}
+	return ""
+}
+
 // hasEnemyNearby reports whether p has a living enemy within maxDist
 func hasEnemyNearby(p PlayerInfo, players []PlayerInfo, maxDist float64) bool {
 	for _, o := range players {
@@ -833,6 +852,10 @@ func (pa *PlayerAnalyzer) GetBestPlayerToSpectate(gameState map[string]interface
 	}
 	killBypass := killSwitch && since(pa.lastSwitchTime) >= minEventSwitchGap
 
+	// Plant and defuse decide rounds: show the player who does it.
+	bombPlayerID := bombActionPlayer(gameState, players, roundPhase)
+	bombSwitch := bombPlayerID != "" && bombPlayerID != pa.currentSpectatedID
+
 	// PRIORITY: Check if currently spectated player is dead OR upset victory occurred
 	if pa.currentSpectatedID != "" {
 		currentPlayerDead := true
@@ -847,7 +870,7 @@ func (pa *PlayerAnalyzer) GetBestPlayerToSpectate(gameState map[string]interface
 			LogInfo("☠️  Currently spectated player DIED - forcing immediate switch!")
 			pa.currentSpectatedID = "" // Reset to force switch
 			// Skip rate limiting when player dies
-		} else if predictive || upsetVictoryOccurred || sniperKillDetected || damageBypass || killBypass {
+		} else if predictive || upsetVictoryOccurred || sniperKillDetected || damageBypass || killBypass || bombSwitch {
 			// Skip rate limiting for upset victory, sniper kill or damage dealt - we want immediate switch
 			if upsetVictoryOccurred {
 				LogVerbose("[ANALYZER] Upset victory detected - bypassing rate limit for immediate switch")
@@ -899,7 +922,7 @@ func (pa *PlayerAnalyzer) GetBestPlayerToSpectate(gameState map[string]interface
 	} else {
 		// No one spectated yet, check normal rate limit
 		// BUT: Skip if upset victory or sniper kill occurred
-		if !predictive && !upsetVictoryOccurred && !sniperKillDetected && !damageBypass && !killBypass {
+		if !predictive && !upsetVictoryOccurred && !sniperKillDetected && !damageBypass && !killBypass && !bombSwitch {
 			switchInterval := pa.minSwitchInterval
 
 			switch roundPhase {
@@ -943,6 +966,7 @@ func (pa *PlayerAnalyzer) GetBestPlayerToSpectate(gameState map[string]interface
 		if winnerAlive && upsetWinnerID != pa.currentSpectatedID {
 			LogInfo("🎯 Switching to upset victory winner immediately!")
 			pa.lastSwitchTime = Now()
+			pa.previousSpectatedID = pa.currentSpectatedID
 			pa.currentSpectatedID = upsetWinnerID
 			pa.currentPlayerSwitchTime = Now()
 			return upsetWinnerID
@@ -998,6 +1022,7 @@ func (pa *PlayerAnalyzer) GetBestPlayerToSpectate(gameState map[string]interface
 			if shouldSwitch {
 				LogInfo("🎯 Switching to sniper killer immediately! (%s)", reason)
 				pa.lastSwitchTime = Now()
+				pa.previousSpectatedID = pa.currentSpectatedID
 				pa.currentSpectatedID = sniperKillerID
 				pa.currentPlayerSwitchTime = Now()
 				return sniperKillerID
@@ -1032,10 +1057,25 @@ func (pa *PlayerAnalyzer) GetBestPlayerToSpectate(gameState map[string]interface
 		} else if dealerAlive && damageDealerID != pa.currentSpectatedID {
 			LogInfo("💥 Switching to damage dealer immediately!")
 			pa.lastSwitchTime = Now()
+			pa.previousSpectatedID = pa.currentSpectatedID
 			pa.currentSpectatedID = damageDealerID
 			pa.currentPlayerSwitchTime = Now()
 			return damageDealerID
 		}
+	}
+
+	// PRIORITY: Planting or defusing. A fight the camera is already on goes
+	// first; once on the bomb player, only the events above take the camera away.
+	if bombPlayerID != "" {
+		if !bombSwitch || pa.currentInAction(actionProtectTime) {
+			return ""
+		}
+		LogInfo("💣 Switching to the bomb: %s", getPlayerNameByID(bombPlayerID, players))
+		pa.lastSwitchTime = Now()
+		pa.previousSpectatedID = pa.currentSpectatedID
+		pa.currentSpectatedID = bombPlayerID
+		pa.currentPlayerSwitchTime = Now()
+		return bombPlayerID
 	}
 
 	// Check for position data and warn once

@@ -451,7 +451,13 @@ Neither looks at the other (>60°):      −30
 Player selection: +25 for the player aiming at the other
 ```
 
-### 6. **Priority Override Scenarios**
+### 6. **💣 Bomb Plant and Defuse**
+
+While a player is planting or defusing, the camera goes to that player, unless the current player is in a fight.
+
+**Why:** The plant and the defuse decide the round, and viewers want to see them.
+
+### 7. **Priority Override Scenarios**
 
 These situations **bypass normal rate limiting** for immediate switches:
 

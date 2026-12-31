@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### New Features
+- **Bomb plant and defuse get the camera**: the camera goes to the player planting or defusing, unless it is on a player in a fight.
+
 ### Changes
 - The project now has a license file: [MIT](LICENSE).
 - The repository moved to the GitHub organization [TacAM-DEV](https://github.com/TacAM-DEV/cs2-better-autodirector); update check, one-click update, installer links and docs use the new address.

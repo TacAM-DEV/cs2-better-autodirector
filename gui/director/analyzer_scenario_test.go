@@ -195,3 +195,40 @@ func TestPredictionActiveBySetting(t *testing.T) {
 		t.Fatal("kill_prediction setting must switch prediction on")
 	}
 }
+
+// Planting and defusing get the camera, unless it is already on a fight.
+func TestBombActionGetsCamera(t *testing.T) {
+	gs := func(bombState string) map[string]interface{} {
+		s := state([]pl{
+			{"t1", "t1", "T", "1000, 1000, 0", "weapon_c4", 0},
+			{"t2", "t2", "T", "4000, 1000, 0", "weapon_ak47", 0},
+			{"ct1", "ct1", "CT", "4400, 1000, 0", "weapon_m4a1", 0},
+			{"ct2", "ct2", "CT", "4500, 1000, 0", "weapon_m4a1", 0},
+		})
+		s["bomb"] = map[string]interface{}{"state": bombState, "player": "t1"}
+		return s
+	}
+	newPA := func() *PlayerAnalyzer {
+		pa := NewPlayerAnalyzer()
+		pa.Settings = NewDefaultSettings()
+		pa.Predict.Enabled = false
+		pa.SyncCurrentPlayer("t2")
+		pa.lastSwitchTime = time.Now().Add(-1500 * time.Millisecond)
+		return pa
+	}
+	if got := newPA().GetBestPlayerToSpectate(gs("carried"), "live"); got != "" {
+		t.Fatalf("carrying the bomb must not switch, got %q", got)
+	}
+	pa := newPA()
+	if got := pa.GetBestPlayerToSpectate(gs("planting"), "live"); got != "t1" {
+		t.Fatalf("expected the planter, got %q", got)
+	}
+	if got := pa.GetBestPlayerToSpectate(gs("planting"), "live"); got != "" {
+		t.Fatalf("camera left the planter for %q", got)
+	}
+	pa = newPA()
+	pa.killTime["t2"] = time.Now()
+	if got := pa.GetBestPlayerToSpectate(gs("planting"), "live"); got != "" {
+		t.Fatalf("camera left a running fight for %q", got)
+	}
+}
